@@ -1,0 +1,27 @@
+name: BCS Cloud CI-CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Build and Deploy
+    runs-on: [self-hosted, linux, x64]
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Check Docker
+        run: docker --version
+
+      - name: Build Application
+        run: docker compose build
+
+      - name: Deploy Application
+        run: docker compose up -d
+
+      - name: Check Deployment
+        run: docker compose ps
