@@ -1,3 +1,4 @@
+
 name: BCS Cloud CI-CD Pipeline
 
 on:
@@ -5,19 +6,25 @@ on:
     branches:
       - main
 
+  workflow_dispatch:
+
 jobs:
   deploy:
-    name: Build and Deploy
+    name: Build and Deploy Application
+
     runs-on: [self-hosted, linux, x64]
 
     steps:
       - name: Checkout Source Code
         uses: actions/checkout@v4
 
-      - name: Check Docker
+      - name: Check Docker Version
         run: docker --version
 
-      - name: Build Application
+      - name: Check Docker Compose
+        run: docker compose version
+
+      - name: Build Docker Image
         run: docker compose build
 
       - name: Deploy Application
@@ -25,3 +32,9 @@ jobs:
 
       - name: Check Deployment
         run: docker compose ps
+
+      - name: Check Application Port
+        run: |
+          docker ps
+          curl --fail http://localhost:8082
+
