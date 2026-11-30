@@ -36,5 +36,5 @@ jobs:
       - name: Check Application Port
         run: |
           docker ps
-          curl --fail http://localhost:8082
+          curl --fail http://localhost:8083
 
